@@ -182,10 +182,6 @@ describe('Subconscious remind', () => {
   });
 
   it('runs on the observational memory model when no main agent is available', async () => {
-    const extractor = new SubconsciousRemindExtractor(
-      { name: 'remind', maxSteps: 3, builtIn: true },
-      createModel('Project Atlas launches January 15.') as any,
-    );
     const context = createContext('unused');
     delete (context as any).mainAgent;
     const store = await context.memory.storage.getStore('knowledge');
@@ -202,6 +198,12 @@ describe('Subconscious remind', () => {
       resolutionScope: ['org:acme', 'resource:user-42', 'thread:beta'],
       defaultScope: ['org:acme', 'resource:user-42'],
     });
+    // The reminder must cite a candidate id or the grounded-citation guard
+    // suppresses it, so the mocked reply is built after the item exists.
+    const extractor = new SubconsciousRemindExtractor(
+      { name: 'remind', maxSteps: 3, builtIn: true },
+      createModel(`Project Atlas launches January 15. (${item.id})`) as any,
+    );
 
     const result = await applyExtractorHooks({
       source: 'observer',
@@ -310,6 +312,12 @@ describe('Subconscious remind', () => {
       });
 
       vi.advanceTimersByTime(31 * 60 * 1000);
+
+      // The reminder must cite a candidate id or the grounded-citation guard
+      // suppresses it, so the mocked reply is rebuilt once the item exists.
+      context.mainAgent = {
+        getModel: vi.fn(async () => createModel(`The launch happens January 15. (${item.id})`)),
+      } as any;
 
       const result = await applyExtractorHooks({
         source: 'observer',
