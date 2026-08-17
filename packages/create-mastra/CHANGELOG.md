@@ -1,5 +1,11 @@
 # create-mastra
 
+## 1.25.1-alpha.8
+
+### Patch Changes
+
+- Removed unused starter files and templates from the `create-mastra` package. The command-line tool still clones the starter repository. ([#21644](https://github.com/mastra-ai/mastra/pull/21644))
+
 ## 1.25.1-alpha.7
 
 ## 1.25.1-alpha.6

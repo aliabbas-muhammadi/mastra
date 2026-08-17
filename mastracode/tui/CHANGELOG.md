@@ -1,5 +1,15 @@
 # mastracode
 
+## 0.33.2-alpha.8
+
+### Patch Changes
+
+- Updated dependencies [[`4077487`](https://github.com/mastra-ai/mastra/commit/407748777c9bc9d5795033f36220e97df5553355), [`242e324`](https://github.com/mastra-ai/mastra/commit/242e3241e73cbd5c9bb86a31ebb49ca0256488d4), [`d438148`](https://github.com/mastra-ai/mastra/commit/d438148e222c1e2fb3c652725ce75680962ebec4)]:
+  - @mastra/observability@1.17.1-alpha.2
+  - @mastra/core@1.60.0-alpha.8
+  - @mastra/code-sdk@1.2.2-alpha.8
+  - @mastra/mcp@1.17.0-alpha.0
+
 ## 0.33.2-alpha.7
 
 ### Patch Changes

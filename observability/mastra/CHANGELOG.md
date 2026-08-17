@@ -1,5 +1,14 @@
 # @mastra/observability
 
+## 1.17.1-alpha.2
+
+### Patch Changes
+
+- Fixed the `__truncated` marker on span data. It now counts only the fields dropped by the object-key limit, so traces no longer report more omitted keys than were really dropped. Values beyond the limit are no longer read. ([#21630](https://github.com/mastra-ai/mastra/pull/21630))
+
+- Updated dependencies [[`242e324`](https://github.com/mastra-ai/mastra/commit/242e3241e73cbd5c9bb86a31ebb49ca0256488d4), [`d438148`](https://github.com/mastra-ai/mastra/commit/d438148e222c1e2fb3c652725ce75680962ebec4)]:
+  - @mastra/core@1.60.0-alpha.8
+
 ## 1.17.1-alpha.1
 
 ### Patch Changes
